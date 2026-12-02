@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
-const url=pathToFileURL(path.resolve(__dirname,'../docs/index.html')).href;
+const url=process.env.TEST_URL||pathToFileURL(path.resolve(__dirname,'../docs/index.html')).href;
 test.beforeEach(async({page})=>{await page.goto(url);await page.locator('#aurora').scrollIntoViewIfNeeded();await expect.poll(()=>page.evaluate(()=>!!demo.ready)).toBe(true);});
 
 test('presets, refinements and undo preserve the seed',async({page})=>{
