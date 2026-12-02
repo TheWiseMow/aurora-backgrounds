@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const source=path.join(root,'skills/aurora-backgrounds/assets/animated-web');
+const docs=path.join(root,'docs');mkdirSync(docs,{recursive:true});
+for(const name of ['aurora.js','demo.js','style.css'])copyFileSync(path.join(source,name),path.join(docs,name));
+copyFileSync(path.join(source,'index.html'),path.join(docs,'index.html'));
+writeFileSync(path.join(docs,'.nojekyll'),'');
+const html=readFileSync(path.join(source,'index.html'),'utf8').replace('<link rel="stylesheet" href="style.css">','<style>'+readFileSync(path.join(source,'style.css'),'utf8')+'</style>').replace('<script src="aurora.js"></script>','<script>'+readFileSync(path.join(source,'aurora.js'),'utf8')+'</script>').replace('<script src="demo.js"></script>','<script>'+readFileSync(path.join(source,'demo.js'),'utf8')+'</script>');
+writeFileSync(path.join(docs,'standalone.html'),html);
+console.log('Built docs and standalone demo from skill assets.');

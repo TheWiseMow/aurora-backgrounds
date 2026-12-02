@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aurora Backgrounds"
+  short_description: "Generate grainy backgrounds that fit your project"
+  default_prompt: "Use $aurora-backgrounds to infer this project's visual style and generate a varied gallery of backgrounds with quiet space for the UI."

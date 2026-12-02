@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+test-results/
+playwright-report/
+.env*
+.DS_Store
+.agents/
+.codex/
+skills-lock.json

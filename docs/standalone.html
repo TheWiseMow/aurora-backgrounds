@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An agent skill for grainy backgrounds that fit your interface. Explore, refine, animate, and export a reproducible composition."><title>Aurora Backgrounds</title><style>:root{font:16px/1.5 system-ui,sans-serif;color:#25232c;background:#faf9f7}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;padding:32px 28px 60px;margin:auto}nav{display:flex;justify-content:space-between;font-size:14px}a{color:inherit;text-underline-offset:4px}nav a:first-child{text-decoration:none;font-weight:650}header{text-align:center;max-width:700px;margin:64px auto 38px}h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.055em;font-weight:550;margin:12px 0 20px}p{color:#69636e}.badge{font-size:13px;letter-spacing:.04em}.install{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #ddd7df;border-radius:12px;background:white;padding:12px 16px;margin-top:27px;text-align:left}.install code{font-size:13px;overflow-wrap:anywhere}button,select,input{font:inherit}button,select{border:1px solid #d6cedb;border-radius:9px;padding:9px 13px;background:#fff;color:#302b37;font-size:14px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #936aaa;outline-offset:3px}input{accent-color:#79568c}input[type=range]{width:145px}input[type=text]{min-width:0;width:180px;padding:8px;border:1px solid #d6cedb;border-radius:7px}select{appearance:none;padding-right:25px;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;background-size:4px 4px;background-repeat:no-repeat}.playground{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;padding-top:20px}.stage{height:620px;width:100%;max-width:390px;margin:auto;border-radius:30px;overflow:hidden;position:relative;background:linear-gradient(#ffacc8,#6344d7 30%,#100d20 65%);color:#fff4f5;box-shadow:0 12px 45px #30203b12}canvas,.screen-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.screen-overlay{object-fit:contain;z-index:2}.ui{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}.ui .eyebrow{font-size:11px;letter-spacing:.12em;color:#d4cbdd}.ui h2{font-size:30px;line-height:1.1;letter-spacing:-.04em;margin:12px 0}.ui p{font-size:14px;color:#c9c1d4;line-height:1.6;margin:0 0 22px}.card{background:#ffffff0b;border:1px solid #ffffff0c;padding:16px;border-radius:16px;font-size:14px;margin-bottom:20px}.card small{display:block;color:#c9c1d4;margin-top:3px}.cta{background:#fff1df;color:#251c30;text-align:center;padding:14px;border-radius:16px;font-size:14px;font-weight:650}.home{width:90px;height:4px;background:#d3c7db;border-radius:5px;margin:23px auto 0}.caption{text-align:center;font-size:12px;color:#756b7d;margin-top:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0}label{font-size:14px}.controls h2{font-size:18px;font-weight:550;margin:0 0 18px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.refinements{display:flex;gap:7px;flex-wrap:wrap}.refinements button{font-size:13px}details{border-top:1px solid #ded8e1;margin-top:22px;padding-top:16px}summary{cursor:pointer;font-size:14px}small,.hint{font-size:13px;color:#706676}.hint{min-height:40px}#notice{min-height:24px;font-size:13px;color:#76518b}#reference img{max-width:100%;max-height:430px;object-fit:contain;background:#eee;border-radius:12px}#reference{margin-top:20px}.under{max-width:720px;margin:50px auto 0;border-top:1px solid #e1dce4;padding-top:25px}.under h2{font-size:20px;font-weight:550}.under p{font-size:15px}footer{margin-top:40px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#756b7d}[hidden]{display:none!important}@media(max-width:720px){main{padding:24px 18px}header{margin:40px auto 22px}.playground{grid-template-columns:1fr;gap:28px}.stage{height:590px}.controls{max-width:420px;width:100%;margin:auto}.install{align-items:flex-start}.install code{font-size:12px}footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<nav><a href="#">aurora backgrounds</a><a href="https://github.com/TheWiseMow/aurora-backgrounds">GitHub</a></nav>
+<header><span class="badge">An open-source agent skill · beta</span><h1>Backgrounds that feel<br>like your app.</h1><p>Soft colour. A little grain. Space for your interface.<br>Give your agent a repeatable way to make it yours.</p><div class="install"><code id="command">npx skills add TheWiseMow/aurora-backgrounds --skill aurora-backgrounds</code><button id="copy">Copy</button></div></header>
+<div class="playground"><section aria-label="Background preview"><div class="stage"><canvas id="aurora" aria-hidden="true"></canvas><div class="ui"><div class="eyebrow">MAKE SPACE FOR YOURSELF</div><h2 id="preview-title">Find your next good thing.</h2><p>A place for your ideas, your plans,<br>and everything you’re becoming.</p><div class="card">A moment of possibility<small>Start wherever you are.</small></div><div class="cta">Begin your next chapter</div><div class="home"></div></div><img class="screen-overlay" alt="Your uploaded interface overlay" hidden></div><div class="caption">Illustrative UI · seed <span id="seed-label">421</span></div><div id="reference" hidden><p>Your screen, for comparison</p><img alt="Your uploaded screen reference"></div></section>
+<section class="controls"><h2>Find a mood.</h2><div class="row"><label for="palette">Colour story</label><select id="palette"><option value="dusk">Dusk</option><option value="lagoon">Lagoon</option><option value="ember">Ember</option></select></div><div class="row"><label for="preset">Motion</label><select id="preset"><option value="ambient">Ambient</option><option value="flow">Flow</option><option value="expressive">Expressive</option><option value="custom">Custom</option></select></div><div class="row"><label for="speed">Pace <output id="speed-value">1×</output></label><input id="speed" type="range" min=".25" max="6" step=".25" value="1"></div><div class="buttons"><button id="pause" aria-pressed="false">Pause motion</button><button id="seed">New composition</button></div><div class="refinements" aria-label="Refine this composition"><button data-refine="calmer">Calmer</button><button data-refine="warmer">Warmer</button><button data-refine="right">Glow right</button><button data-refine="grain">Less grain</button><button id="undo" disabled>Undo</button></div><p class="hint" id="state" role="status">Preparing the canvas…</p>
+<div class="buttons"><button id="save">Save settings</button><button id="load">Import settings</button><button id="png">Export PNG</button></div><input id="recipe-file" type="file" accept=".json,application/json" hidden><div id="notice" role="status" aria-live="polite"></div>
+<details><summary>Fine-tune & preview your screen</summary><div class="row"><label for="amplitude">Movement</label><input id="amplitude" type="range" min="0" max="1" step=".05" value=".55"></div><div class="row"><label for="grain">Grain</label><input id="grain" type="range" min="0" max=".16" step=".005" value=".045"></div><div class="row"><label for="quiet">Colour boundary</label><input id="quiet" type="range" min=".3" max=".8" step=".01" value=".43"></div><div class="row"><label for="heading">Your heading</label><input id="heading" type="text" maxlength="80" value="Find your next good thing."></div><div class="buttons"><button id="upload-screen">Add screen reference</button><button id="clear-screen" disabled>Remove screen</button></div><input id="screen-file" type="file" accept="image/png,image/jpeg,image/webp" hidden><div class="row"><label for="overlay">Use as overlay</label><input id="overlay" type="checkbox" disabled></div><small>Use a screenshot for comparison, or a transparent PNG of your UI as an overlay. Screenshots keep their existing background. Your file stays in this browser.</small><div class="row"><label for="overlay-opacity">Overlay opacity</label><input id="overlay-opacity" type="range" min=".1" max="1" step=".05" value="1" disabled></div></details></section></div>
+<section class="under"><h2>One composition. Still or moving.</h2><p>Pause on a frame and export it as a PNG. Save its settings to bring back the same palette, shape and moment later. Your overlay stays separate from the artwork.</p><h2>Let your agent take it from here.</h2><p>After installing, ask: “Use aurora-backgrounds to inspect this project’s style and make a few backgrounds for its onboarding.” The skill includes batch generation, layout guidance and production export choices.</p></section><footer><span>Made by <a href="https://github.com/TheWiseMow">TheWiseMow</a> · MIT</span><span>Reduced motion is respected. Real-device profiling is still yours.</span></footer>
+</main><script>/* Aurora WebGL reference renderer. No dependencies. Classic script for file:// demos. */
+(() => {
+  const palettes = {
+    dusk: ['#100d20','#6344d7','#ff246b','#ffe5dc'],
+    lagoon: ['#071e23','#176b7b','#47bfa1','#dfefd1'],
+    ember: ['#231218','#86454f','#ed794f','#ffe2af']
+  };
+  const vertex = 'attribute vec2 position; varying vec2 uv; void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}';
+  const fragment = `precision highp float;
+    varying vec2 uv;
+    uniform float time, seed, amplitude, grain, quiet, offsetX, offsetY, softness;
+    uniform vec3 base, support, accent, glow;
+    uniform vec2 resolution;
+    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7))+seed)*43758.5453);}
+    float ramp(float a,float b,float value){float mid=(a+b)*.5;float halfWidth=(b-a)*.5*softness;return smoothstep(mid-halfWidth,mid+halfWidth,value);}
+    void main(){
+      vec2 p=vec2(uv.x,1.-uv.y);
+      float phase=seed*.127;
+      float t=time*.12;
+      float x=p.x-offsetX + amplitude*.12*sin(p.y*5.+t+phase);
+      float bend=.07*sin(x*5.7+phase)+.045*sin(x*12.3-phase);
+      bend+=amplitude*(.09*sin(x*7.+t+phase)+.05*sin(x*13.-t*.63));
+      float field=p.y-offsetY+bend+.025*sin(x*23.+p.y*7.+phase);
+      vec3 color=mix(base,support,1.-ramp(.30,.70,field));
+      color=mix(color,accent,1.-ramp(.20,.46,field));
+      color=mix(color,glow,1.-ramp(.02,.30,field));
+      float mask=1.-smoothstep(quiet-.12,quiet+.10,p.y);
+      color=mix(base,color,mask);
+      // Grain is tied to the screen, never to time: no random flashing.
+      float n=hash(floor(uv*resolution))-.5;
+      color+=n*grain*(.2+.8*mask);
+      gl_FragColor=vec4(clamp(color,0.,1.),1.);
+    }`;
+  const rgb = hex => [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  class Aurora {
+    constructor(canvas, options={}) {
+      this.canvas=canvas;
+      this.options={palette:'dusk',seed:421,speed:1,amplitude:.55,grain:.045,quiet:.43,offsetX:0,offsetY:0,softness:1,...options};
+      this.frames=0; this.time=0; this.paused=false; this.inView=true; this.lost=false; this.disposed=false;
+      this.media=matchMedia('(prefers-reduced-motion: reduce)');
+      this.onVisibility=()=>this.sync();
+      this.onPreference=()=>{this.draw();this.sync();};
+      this.onLost=e=>{e.preventDefault();this.lost=true;this.canvas.style.opacity='0';this.sync();};
+      this.onRestored=()=>{this.lost=false;this.init();this.resize();this.sync();};
+      this.canvas.addEventListener('webglcontextlost',this.onLost);
+      this.canvas.addEventListener('webglcontextrestored',this.onRestored);
+      document.addEventListener('visibilitychange',this.onVisibility);
+      this.media.addEventListener('change',this.onPreference);
+      this.resizeObserver=new ResizeObserver(()=>this.resize());
+      this.resizeObserver.observe(canvas);
+      this.intersectionObserver=new IntersectionObserver(entries=>{this.inView=entries[0].isIntersecting;this.sync();});
+      this.intersectionObserver.observe(canvas);
+      this.set(this.options);
+      this.init(); this.resize(); this.sync();
+    }
+    init(){
+      const gl=this.canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
+      this.gl=gl;
+      if(!gl){this.canvas.style.opacity='0';return;}
+      const shaders=[];
+      try {
+        const compile=(type,source)=>{
+          const shader=gl.createShader(type);shaders.push(shader);gl.shaderSource(shader,source);gl.compileShader(shader);
+          if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader;
+        };
+        this.program=gl.createProgram();
+        gl.attachShader(this.program,compile(gl.VERTEX_SHADER,vertex));
+        gl.attachShader(this.program,compile(gl.FRAGMENT_SHADER,fragment));
+        gl.linkProgram(this.program);
+        if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(this.program));
+        gl.useProgram(this.program);
+        this.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
+        gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+        const loc=gl.getAttribLocation(this.program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+        this.uniforms=Object.fromEntries(['time','seed','amplitude','grain','quiet','offsetX','offsetY','softness','base','support','accent','glow','resolution'].map(n=>[n,gl.getUniformLocation(this.program,n)]));
+        this.ready=true;this.canvas.style.opacity='1';
+      }catch(error){
+        this.ready=false;this.error=String(error);this.canvas.style.opacity='0';
+        if(this.buffer)gl.deleteBuffer(this.buffer);
+        if(this.program)gl.deleteProgram(this.program);
+      }finally{shaders.forEach(shader=>gl.deleteShader(shader));}
+    }
+    set(changes){
+      const next={...this.options,...changes};
+      Aurora.validate(next);
+      this.options=next;
+      const [base,support,accent,glow]=next.colors||palettes[next.palette];
+      this.canvas.parentElement.style.background=`linear-gradient(to bottom,transparent 15%,${base} 65%),radial-gradient(ellipse at 45% 0%,${glow},${accent} 25%,${support} 48%,${base} 75%)`;
+      this.draw();this.sync();
+    }
+    resize(){
+      if(this.disposed)return;
+      const rect=this.canvas.getBoundingClientRect();
+      // Deliberately cap resolution to limit fragment cost on dense displays.
+      const scale=Math.min(devicePixelRatio||1,1.5,1200/Math.max(rect.width,rect.height,1));
+      this.canvas.width=Math.max(1,Math.round(rect.width*scale));
+      this.canvas.height=Math.max(1,Math.round(rect.height*scale));this.draw();
+    }
+    draw(){
+      if(!this.ready||this.lost||this.disposed)return;
+      const gl=this.gl, u=this.uniforms, o=this.options;
+      gl.viewport(0,0,this.canvas.width,this.canvas.height);gl.useProgram(this.program);
+      gl.uniform1f(u.time,this.time);gl.uniform1f(u.seed,o.seed);gl.uniform1f(u.amplitude,o.amplitude);
+      gl.uniform1f(u.grain,o.grain);gl.uniform1f(u.quiet,o.quiet);
+      gl.uniform1f(u.offsetX,o.offsetX);gl.uniform1f(u.offsetY,o.offsetY);gl.uniform1f(u.softness,o.softness);
+      gl.uniform2f(u.resolution,this.canvas.width,this.canvas.height);
+      (o.colors||palettes[o.palette]).forEach((c,i)=>gl.uniform3fv(u[['base','support','accent','glow'][i]],rgb(c)));
+      gl.drawArrays(gl.TRIANGLES,0,6);this.frames++;
+    }
+    shouldRun(){return this.ready&&!this.lost&&!this.disposed&&!this.paused&&!this.media.matches&&!document.hidden&&this.inView&&this.options.speed>0;}
+    sync(){
+      if(this.raf)cancelAnimationFrame(this.raf);
+      this.raf=0;this.last=null;
+      if(this.shouldRun())this.raf=requestAnimationFrame(now=>this.tick(now));
+      this.canvas.dispatchEvent(new CustomEvent('aurorastate'));
+    }
+    tick(now){
+      this.raf=0;if(!this.shouldRun())return;
+      if(this.last===null)this.last=now;
+      const elapsed=now-this.last;
+      if(elapsed>=1000/30-1){this.time+=Math.min(elapsed,100)/1000*this.options.speed;this.last=now;this.draw();}
+      this.raf=requestAnimationFrame(next=>this.tick(next));
+    }
+    pause(value=true){this.paused=value;this.sync();}
+    static validate(next){
+      if(!Object.hasOwn(palettes,next.palette))throw Error('Unknown palette');
+      if(next.colors!==undefined&&(!Array.isArray(next.colors)||next.colors.length!==4||next.colors.some(c=>typeof c!=='string'||!/^#[0-9a-f]{6}$/i.test(c))))throw Error('colors requires four hex colours');
+      for(const [key,min,max] of [['seed',0,65535],['speed',0,6],['amplitude',0,1],['grain',0,.16],['quiet',.3,.8],['offsetX',-.5,.5],['offsetY',-.5,.5],['softness',.5,1.8]]){
+        if(!Number.isFinite(next[key])||next[key]<min||next[key]>max)throw Error('Invalid '+key);
+      }
+      if(!Number.isInteger(next.seed))throw Error('Seed must be an integer');
+    }
+    recipe(){return JSON.parse(JSON.stringify({renderer:'aurora-webgl-1',...this.options,time:this.time,paused:this.paused}));}
+    restore(recipe){
+      if(!recipe||typeof recipe!=='object'||Array.isArray(recipe)||recipe.renderer!=='aurora-webgl-1')throw Error('Choose an Aurora web recipe JSON');
+      const defaults={palette:'dusk',seed:421,speed:1,amplitude:.55,grain:.045,quiet:.43,offsetX:0,offsetY:0,softness:1};
+      const options={};
+      for(const key of [...Object.keys(defaults),'colors'])options[key]=recipe[key]??defaults[key];
+      Aurora.validate(options);
+      const time=recipe.time??0,paused=recipe.paused??false;
+      if(!Number.isFinite(time)||time<0||time>1e9||typeof paused!=='boolean')throw Error('Invalid saved animation state');
+      // Validate the entire recipe before changing any live state.
+      this.options=options;this.time=time;this.paused=paused;this.set({});
+    }
+    colors(){return [...(this.options.colors||palettes[this.options.palette])];}
+    snapshot(){
+      if(!this.ready||this.lost||this.disposed)return Promise.reject(Error('PNG export requires an available WebGL canvas'));
+      this.draw();return new Promise((resolve,reject)=>this.canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG export failed')),'image/png'));
+    }
+    dispose(){
+      if(this.disposed)return;
+      this.disposed=true;this.sync();this.resizeObserver.disconnect();this.intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange',this.onVisibility);this.media.removeEventListener('change',this.onPreference);
+      this.canvas.removeEventListener('webglcontextlost',this.onLost);this.canvas.removeEventListener('webglcontextrestored',this.onRestored);
+      if(this.gl){this.gl.deleteBuffer(this.buffer);this.gl.deleteProgram(this.program);}
+      this.canvas.style.opacity='0';
+    }
+  }
+  window.Aurora=Aurora;
+})();
+</script><script>/* Local-only interactions. Imported files are never uploaded. */
+const $=selector=>document.querySelector(selector);
+const canvas=$('#aurora'), aurora=new Aurora(canvas);window.demo=aurora;
+const history=[];
+const presets={ambient:{speed:1,amplitude:.55},flow:{speed:3.5,amplitude:.7},expressive:{speed:5,amplitude:.9}};
+const notice=message=>$('#notice').textContent=message;
+function remember(){history.push(aurora.recipe());if(history.length>30)history.shift();$('#undo').disabled=false;}
+function update(){
+  $('#state').textContent=!aurora.ready||aurora.lost?'Static fallback · live rendering unavailable':aurora.media.matches?'Reduced motion · still artwork':aurora.paused||aurora.options.speed===0?'Paused · export this exact frame':'Flow · seed '+aurora.options.seed;
+  $('#pause').textContent=aurora.paused?'Resume motion':'Pause motion';$('#pause').setAttribute('aria-pressed',String(aurora.paused));$('#seed-label').textContent=aurora.options.seed;
+  $('#png').disabled=!aurora.ready||aurora.lost;
+}
+function syncControls(){
+  for(const name of ['palette','speed','amplitude','grain','quiet'])$('#'+name).value=aurora.options[name];
+  $('#speed-value').textContent=aurora.options.speed+'×';
+  $('#preset').value=Object.keys(presets).find(k=>presets[k].speed===aurora.options.speed&&presets[k].amplitude===aurora.options.amplitude)||'custom';update();
+}
+canvas.addEventListener('aurorastate',update);syncControls();
+$('#palette').onchange=e=>{remember();aurora.set({palette:e.target.value,colors:undefined});syncControls();};
+$('#preset').onchange=e=>{if(presets[e.target.value]){remember();aurora.set(presets[e.target.value]);syncControls();}};
+for(const name of ['speed','amplitude','grain','quiet']){
+  $('#'+name).addEventListener('pointerdown',remember);
+  $('#'+name).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))remember();});
+  $('#'+name).oninput=e=>{aurora.set({[name]:+e.target.value});syncControls();};
+}
+$('#pause').onclick=()=>aurora.pause(!aurora.paused);
+$('#seed').onclick=()=>{remember();aurora.set({seed:(aurora.options.seed+1)%65536});};
+document.querySelectorAll('[data-refine]').forEach(button=>button.onclick=()=>{
+  remember();const o=aurora.options;
+  if(button.dataset.refine==='calmer')aurora.set({amplitude:Math.max(0,o.amplitude*.7),softness:Math.min(1.8,o.softness+.15)});
+  if(button.dataset.refine==='right')aurora.set({offsetX:Math.min(.5,o.offsetX+.08)});
+  if(button.dataset.refine==='grain')aurora.set({grain:o.grain*.65});
+  if(button.dataset.refine==='warmer'){
+    const warm=[255,164,110];const colors=aurora.colors().map((hex,index)=>index===0?hex:'#'+[1,3,5].map((at,i)=>Math.round(parseInt(hex.slice(at,at+2),16)*.88+warm[i]*.12).toString(16).padStart(2,'0')).join(''));aurora.set({colors});
+  }
+  syncControls();notice('Refined the same seed. Undo restores the previous settings.');
+});
+$('#undo').onclick=()=>{if(history.length){aurora.restore(history.pop());syncControls();$('#undo').disabled=!history.length;notice('Previous composition restored.');}};
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('#save').onclick=()=>download(new Blob([JSON.stringify(aurora.recipe(),null,2)],{type:'application/json'}),'aurora-settings.json');
+$('#load').onclick=()=>$('#recipe-file').click();
+$('#recipe-file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{if(file.size>65536)throw Error('Settings files must be smaller than 64 KB');const data=JSON.parse(await file.text());const previous=aurora.recipe();aurora.restore(data);history.push(previous);$('#undo').disabled=false;syncControls();notice('Settings restored, including the saved animation moment.');}
+  catch(error){notice('Could not import: '+error.message);}finally{e.target.value='';}
+};
+$('#png').onclick=async()=>{try{download(await aurora.snapshot(),'aurora-frame.png');notice('Exported the background frame. Interface overlays are excluded.');}catch(error){notice(error.message);}};
+$('#heading').oninput=e=>$('#preview-title').textContent=e.target.value;
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#command').textContent);notice('Install command copied.');}catch{notice('Select and copy the install command above.');}};
+let screenURL=null,uploadGeneration=0;
+$('#upload-screen').onclick=()=>$('#screen-file').click();
+function clearScreen(){uploadGeneration++;if(screenURL)URL.revokeObjectURL(screenURL);screenURL=null;$('#reference').hidden=true;$('.screen-overlay').hidden=true;$('.ui').hidden=false;$('#overlay').checked=false;$('#overlay').disabled=true;$('#overlay-opacity').disabled=true;$('#clear-screen').disabled=true;$('#reference img').removeAttribute('src');$('.screen-overlay').removeAttribute('src');}
+$('#clear-screen').onclick=clearScreen;
+$('#screen-file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;const generation=++uploadGeneration;let url;
+  try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error('Choose a PNG, JPEG or WebP under 12 MB');url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();if(generation!==uploadGeneration){URL.revokeObjectURL(url);return;}if(img.width*img.height>20000000)throw Error('Choose an image under 20 megapixels');if(screenURL)URL.revokeObjectURL(screenURL);screenURL=url;$('#reference img').src=url;$('.screen-overlay').src=url;$('#reference').hidden=false;$('#overlay').disabled=false;$('#clear-screen').disabled=false;notice('Reference added locally. Transparent UI images can be used as overlays.');}
+  catch(error){if(url)URL.revokeObjectURL(url);notice(error.message);}finally{e.target.value='';}
+};
+$('#overlay').onchange=e=>{$('.screen-overlay').hidden=!e.target.checked;$('.ui').hidden=e.target.checked;$('#overlay-opacity').disabled=!e.target.checked;};
+$('#overlay-opacity').oninput=e=>$('.screen-overlay').style.opacity=e.target.value;
+</script></body></html>
